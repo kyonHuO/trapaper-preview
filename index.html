@@ -183,6 +183,7 @@
   .plan h3{font-size:19px;}
   .plan .price{font-size:38px;font-weight:700;margin:10px 0 2px;}
   .plan .price span{font-size:15px;font-weight:400;color:var(--ink-soft);}
+  .plan .price span.num{font-size:44px;font-weight:700;color:var(--ink);letter-spacing:.01em;}
   .plan ul{list-style:none;margin:18px 0 24px;}
   .plan li{padding:7px 0 7px 26px;position:relative;border-bottom:1px dotted var(--line);font-size:15px;}
   .plan li::before{content:"✓";position:absolute;left:2px;color:var(--teal);font-weight:700;}
@@ -511,7 +512,7 @@
       <div class="plan" data-plan="フリー" tabindex="0" role="button" aria-pressed="false">
         <span class="selected-tag">選択中</span>
         <h3>フリー</h3>
-        <div class="price">¥<span data-count="0">0</span> <span>/ 月</span></div>
+        <div class="price">¥<span class="num" data-count="0">0</span> <span>/ 月</span></div>
         <ul>
           <li>アカウント登録で利用可能</li>
           <li>有料プランと同じAIエンジンで翻訳</li>
@@ -524,7 +525,7 @@
         <span class="selected-tag">選択中</span>
         <span class="ribbon">本命プラン</span>
         <h3>プロ</h3>
-        <div class="price">¥<span data-count="980">980</span> <span>/ 月（税込予定）</span></div>
+        <div class="price">¥<span class="num" data-count="980">980</span> <span>/ 月（税込予定）</span></div>
         <ul>
           <li>初月無料（カード登録あり・2ヶ月目から月額料金）</li>
           <li>フリープランの全機能</li>
