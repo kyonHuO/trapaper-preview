@@ -218,6 +218,96 @@
   footer .logo{font-size:20px;}
   footer a{color:var(--ink-soft);}
   .foot-note{margin-top:18px;font-size:12px;border-top:1px solid var(--line);padding-top:16px;}
+
+  /* ---------- motion (unified tokens, see MOTION.md) ---------- */
+  :root{
+    --motion-fast:160ms;
+    --motion:280ms;
+    --motion-slow:560ms;
+    --ease-out:cubic-bezier(.22,1,.36,1); /* Motion easeOut 相当。全モーション共通 */
+  }
+  .btn{transition:transform var(--motion-fast) var(--ease-out),box-shadow var(--motion-fast) var(--ease-out),background var(--motion-fast) var(--ease-out);}
+  .btn:hover{transform:translateY(-1px);}
+  .btn:active{transform:scale(.98);}
+
+  /* scroll reveal */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity var(--motion-slow) var(--ease-out),transform var(--motion-slow) var(--ease-out);transition-delay:var(--reveal-delay,0ms);}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* hero after-sheet bars draw in */
+  .sheet.after .bar{transform-origin:left;transform:scaleX(0);transition:transform var(--motion-slow) var(--ease-out);}
+  .mock.in .sheet.after .bar{transform:scaleX(1);}
+  .mock.in .sheet.after .bar:nth-child(2){transition-delay:60ms;} .mock.in .sheet.after .bar:nth-child(3){transition-delay:120ms;}
+  .arrow{transition:transform var(--motion) var(--ease-out);}
+  .mock.in .arrow{animation:nudge 1.6s var(--ease-out) .3s 1;}
+  @keyframes nudge{0%{transform:translateX(0);}35%{transform:translateX(6px);}100%{transform:translateX(0);}}
+  @media(max-width:640px){ .mock.in .arrow{animation:none;} }
+
+  /* translation demo (progress ring + checklist) */
+  .demo{
+    margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;
+    box-shadow:0 4px 14px rgba(34,48,58,.05);
+  }
+  .demo .ring-wrap{position:relative;width:84px;height:84px;flex:0 0 auto;}
+  .demo svg.ring{width:84px;height:84px;transform:rotate(-90deg);}
+  .demo .ring .track{fill:none;stroke:var(--paper-2);stroke-width:8;}
+  .demo .ring .prog{fill:none;stroke:var(--shu);stroke-width:8;stroke-linecap:round;stroke-dasharray:226.2;stroke-dashoffset:226.2;}
+  .demo .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;}
+  .demo .pct small{font-size:11px;color:var(--ink-soft);margin-top:5px;}
+  .demo .demo-main{flex:1 1 260px;min-width:240px;}
+  .demo .file{font-weight:700;font-size:15px;}
+  .demo .status{font-size:13px;color:var(--shu);font-weight:700;letter-spacing:.05em;}
+  .demo .status.done{color:var(--teal);}
+  .demo ul{list-style:none;margin-top:8px;}
+  .demo li{
+    font-size:14px;color:var(--ink-soft);padding:3px 0 3px 28px;position:relative;
+    opacity:.35;transform:translateX(6px);transition:opacity var(--motion) var(--ease-out),transform var(--motion) var(--ease-out);
+  }
+  .demo li::before{
+    content:"";position:absolute;left:0;top:5px;width:17px;height:17px;border-radius:50%;
+    border:1.5px solid var(--line);background:var(--card);transition:background var(--motion-fast) var(--ease-out),border-color var(--motion-fast) var(--ease-out);
+  }
+  .demo li.on{opacity:1;transform:none;color:var(--ink);}
+  .demo li.on::before{background:var(--teal);border-color:var(--teal);}
+  .demo li.on::after{
+    content:"✓";position:absolute;left:3.5px;top:2px;font-size:11px;color:#fff;font-weight:700;
+    animation:pop var(--motion) var(--ease-out);
+  }
+  @keyframes pop{0%{transform:scale(.4);}60%{transform:scale(1.25);}100%{transform:scale(1);}}
+  .demo .replay{margin-left:auto;align-self:flex-start;}
+
+  /* plan selection slide */
+  .plans{position:relative;}
+  .plan{cursor:pointer;transition:transform var(--motion) var(--ease-out),box-shadow var(--motion) var(--ease-out);}
+  .plan:hover{transform:translateY(-2px);}
+  .plan.selected{box-shadow:0 12px 28px rgba(34,48,58,.13);}
+  .plan .selected-tag{
+    position:absolute;top:-13px;left:20px;background:var(--teal);color:#fff;font-size:12px;font-weight:700;
+    padding:3px 14px;border-radius:999px;letter-spacing:.06em;opacity:0;transform:translateY(4px);
+    transition:opacity var(--motion) var(--ease-out),transform var(--motion) var(--ease-out);pointer-events:none;
+  }
+  .plan.selected .selected-tag{opacity:1;transform:none;}
+
+  /* faq */
+  details p{animation:faqin var(--motion) var(--ease-out);}
+  @keyframes faqin{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:none;}}
+  summary::after{transition:transform var(--motion) var(--ease-out);}
+
+  /* toast (Sonner-equivalent look) */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:50;
+    background:var(--ink);color:#f3eee1;font-size:14px;padding:12px 20px;border-radius:10px;
+    box-shadow:0 10px 30px rgba(34,48,58,.3);opacity:0;pointer-events:none;
+    transition:opacity var(--motion) var(--ease-out),transform var(--motion) var(--ease-out);max-width:min(92vw,480px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}
+    .reveal{opacity:1;transform:none;}
+    .sheet.after .bar{transform:none;}
+  }
 </style>
 </head>
 <body>
@@ -282,6 +372,26 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <div class="demo" id="demo" aria-label="翻訳処理のデモ">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 84 84" aria-hidden="true">
+          <circle class="track" cx="42" cy="42" r="36"></circle>
+          <circle class="prog" id="ringProg" cx="42" cy="42" r="36"></circle>
+        </svg>
+        <div class="pct"><span id="pctNum">0</span><small>%</small></div>
+      </div>
+      <div class="demo-main">
+        <div class="file">paper.pdf <span class="status" id="demoStatus">処理待ち</span></div>
+        <ul id="demoSteps">
+          <li>PDFをアップロード</li>
+          <li>レイアウトを解析</li>
+          <li>AIが本文を翻訳</li>
+          <li>日本語PDFを生成</li>
+        </ul>
+      </div>
+      <button class="btn ghost small replay" id="demoReplay" type="button">もう一度見る</button>
     </div>
   </div>
 </div>
@@ -398,9 +508,10 @@
       <p>まずは無料枠で試して、必要になったら月額プランへ。</p>
     </div>
     <div class="plans">
-      <div class="plan">
+      <div class="plan" data-plan="フリー" tabindex="0" role="button" aria-pressed="false">
+        <span class="selected-tag">選択中</span>
         <h3>フリー</h3>
-        <div class="price">¥0 <span>/ 月</span></div>
+        <div class="price">¥<span data-count="0">0</span> <span>/ 月</span></div>
         <ul>
           <li>アカウント登録で利用可能</li>
           <li>有料プランと同じAIエンジンで翻訳</li>
@@ -409,10 +520,11 @@
         </ul>
         <a class="btn ghost" href="#register">事前登録する</a>
       </div>
-      <div class="plan pro">
+      <div class="plan pro selected" data-plan="プロ" tabindex="0" role="button" aria-pressed="true">
+        <span class="selected-tag">選択中</span>
         <span class="ribbon">本命プラン</span>
         <h3>プロ</h3>
-        <div class="price">¥980 <span>/ 月（税込予定）</span></div>
+        <div class="price">¥<span data-count="980">0</span> <span>/ 月（税込予定）</span></div>
         <ul>
           <li>フリープランの全機能</li>
           <li>大きなページ上限で長編論文にも対応</li>
@@ -493,5 +605,120 @@
   </div>
 </footer>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* unified tokens: fast 160ms / base 280ms / slow 560ms, easeOut cubic-bezier(.22,1,.36,1) */
+
+  /* ---- toast (Sonner equivalent) ---- */
+  var toastEl = document.getElementById("toast"), toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 3600);
+  }
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){
+    a.addEventListener("click", function(){ toast("メールアプリを開きます ― 送信先: contact@trapaper.com"); });
+  });
+
+  /* ---- scroll reveal + hero mock ---- */
+  var revealTargets = document.querySelectorAll(".feature,.point,.step,.aud,.plan,details,.demo");
+  revealTargets.forEach(function(el, i){
+    el.classList.add("reveal");
+    el.style.setProperty("--reveal-delay", (i % 4) * 70 + "ms");
+  });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, {threshold: .18});
+  revealTargets.forEach(function(el){ io.observe(el); });
+  var mock = document.querySelector(".mock");
+  if(mock) io.observe(mock);
+
+  /* ---- count-up (NumberFlow equivalent on the static LP) ---- */
+  function countUp(el){
+    var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+    if(reduced || target === 0){ el.textContent = target.toLocaleString("ja-JP"); return; }
+    var start = null, dur = 560;
+    function frame(ts){
+      if(!start) start = ts;
+      var t = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - t, 4); /* easeOutQuart ≒ unified easeOut */
+      el.textContent = Math.round(target * eased).toLocaleString("ja-JP");
+      if(t < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  var cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ countUp(e.target); cio.unobserve(e.target); }
+    });
+  }, {threshold: .4});
+  document.querySelectorAll("[data-count]").forEach(function(el){ cio.observe(el); });
+
+  /* ---- translation demo: progress ring + checklist ---- */
+  var ring = document.getElementById("ringProg"),
+      pct = document.getElementById("pctNum"),
+      status = document.getElementById("demoStatus"),
+      steps = Array.prototype.slice.call(document.querySelectorAll("#demoSteps li")),
+      CIRC = 226.2, demoTimer = null, played = false;
+  function setProgress(p){
+    ring.style.strokeDashoffset = (CIRC * (1 - p)).toFixed(1);
+    pct.textContent = Math.round(p * 100);
+  }
+  function playDemo(){
+    clearInterval(demoTimer);
+    steps.forEach(function(li){ li.classList.remove("on"); });
+    setProgress(0);
+    status.textContent = "処理中"; status.classList.remove("done");
+    if(reduced){
+      steps.forEach(function(li){ li.classList.add("on"); });
+      setProgress(1); status.textContent = "完了"; status.classList.add("done");
+      return;
+    }
+    var started = Date.now(), total = 2800; /* 4 steps x ~700ms */
+    demoTimer = setInterval(function(){
+      var t = Math.min((Date.now() - started) / total, 1);
+      var eased = 1 - Math.pow(1 - t, 3);
+      setProgress(eased);
+      var doneCount = Math.floor(t * steps.length);
+      steps.forEach(function(li, i){ if(i < doneCount) li.classList.add("on"); });
+      if(t >= 1){
+        clearInterval(demoTimer);
+        steps.forEach(function(li){ li.classList.add("on"); });
+        status.textContent = "完了"; status.classList.add("done");
+        toast("翻訳が完了しました（これはデモ表示です）");
+      }
+    }, 40);
+  }
+  var dio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting && !played){ played = true; playDemo(); dio.disconnect(); }
+    });
+  }, {threshold: .35});
+  var demo = document.getElementById("demo");
+  if(demo) dio.observe(demo);
+  document.getElementById("demoReplay").addEventListener("click", playDemo);
+
+  /* ---- plan selection slide ---- */
+  var plans = document.querySelectorAll(".plan");
+  function selectPlan(plan){
+    plans.forEach(function(p){
+      var on = p === plan;
+      p.classList.toggle("selected", on);
+      p.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    toast(plan.getAttribute("data-plan") + "プランを選択しました（料金は予定です）");
+  }
+  plans.forEach(function(p){
+    p.addEventListener("click", function(e){ if(!e.target.closest("a")) selectPlan(p); });
+    p.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); selectPlan(p); } });
+  });
+})();
+</script>
 </body>
 </html>
