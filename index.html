@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TraPaper（トラペーパー）｜論文PDFを、レイアウトのまま日本語に</title>
+<meta name="description" content="TraPaperは、学術論文のPDFを丸ごと翻訳し、図表や段組みのレイアウトを保ったまま日本語PDFで返すサービスです。月額980円（予定）、無料枠あり（予定）。近日公開・事前登録受付中。">
+<style>
+  :root{
+    --paper:#f6f1e6;
+    --paper-2:#efe7d6;
+    --card:#fffdf7;
+    --ink:#22303a;
+    --ink-soft:#4c5a64;
+    --line:#d8cfba;
+    --shu:#c0391f;        /* 朱色：校正・添削の色 */
+    --shu-soft:#f3ddd4;
+    --teal:#175e54;
+    --radius:10px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",YuGothic,"Noto Sans JP",sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.8;
+    font-size:16px;
+  }
+  .serif{font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;}
+  a{color:var(--teal);}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px;}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:10;
+    background:rgba(246,241,230,.94);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(4px);
+  }
+  .header-in{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .logo{font-size:24px;font-weight:700;letter-spacing:.02em;text-decoration:none;color:var(--ink);}
+  .logo .t{color:var(--shu);}
+  .logo small{font-size:11px;color:var(--ink-soft);margin-left:8px;letter-spacing:.14em;}
+  nav.main a{
+    color:var(--ink);text-decoration:none;font-size:14px;margin-left:22px;
+  }
+  nav.main a:hover{color:var(--shu);}
+  .btn{
+    display:inline-block;background:var(--shu);color:#fff;text-decoration:none;
+    padding:10px 22px;border-radius:999px;font-weight:700;font-size:15px;
+    box-shadow:0 2px 0 #8f2a14;transition:transform .05s ease;
+  }
+  .btn:active{transform:translateY(2px);box-shadow:none;}
+  .btn.ghost{background:transparent;color:var(--shu);border:1.5px solid var(--shu);box-shadow:none;}
+  .btn.small{padding:7px 16px;font-size:14px;}
+  @media(max-width:640px){ nav.main a:not(.btn){display:none;} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:72px 0 64px;
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 31px, rgba(34,48,58,.045) 31px 32px),
+      var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .badge{
+    display:inline-block;border:1.5px solid var(--shu);color:var(--shu);
+    border-radius:4px;padding:2px 12px;font-size:13px;font-weight:700;letter-spacing:.08em;
+    transform:rotate(-1.2deg);background:var(--card);
+  }
+  .hero h1{
+    font-size:clamp(30px,5.4vw,50px);line-height:1.35;margin:22px 0 18px;font-weight:700;
+  }
+  .hero h1 .mark{
+    background:linear-gradient(transparent 62%, var(--shu-soft) 62%);
+    padding:0 2px;
+  }
+  .hero p.lead{font-size:clamp(16px,2.2vw,19px);color:var(--ink-soft);max-width:640px;}
+  .hero .cta-row{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+  .hero .note{font-size:13px;color:var(--ink-soft);}
+
+  /* before / after paper mock (CSS only) */
+  .mock{display:flex;gap:18px;align-items:stretch;margin-top:44px;flex-wrap:wrap;}
+  .sheet{
+    flex:1 1 260px;background:var(--card);border:1px solid var(--line);border-radius:6px;
+    padding:18px 18px 16px 30px;position:relative;
+    box-shadow:0 6px 18px rgba(34,48,58,.08);
+  }
+  .sheet::before{ /* 赤い罫線（ノートのマージン） */
+    content:"";position:absolute;top:0;bottom:0;left:20px;width:1px;background:rgba(192,57,31,.35);
+  }
+  .sheet .tag{
+    position:absolute;top:-11px;left:14px;background:var(--ink);color:#fff;
+    font-size:11px;letter-spacing:.12em;padding:2px 10px;border-radius:3px;
+  }
+  .sheet.after .tag{background:var(--shu);}
+  .sheet h4{font-size:14px;margin-bottom:10px;color:var(--ink);}
+  .bar{height:8px;border-radius:4px;background:#d9d2bf;margin:7px 0;}
+  .bar.short{width:55%;} .bar.mid{width:78%;} .bar.long{width:96%;}
+  .bar.accent{background:#e9b7a9;}
+  .cols{display:flex;gap:12px;}
+  .cols>div{flex:1;}
+  .fig{
+    border:1.5px dashed #b9ae94;border-radius:4px;height:64px;margin:10px 0;
+    display:flex;align-items:center;justify-content:center;color:#8a7f63;font-size:11px;letter-spacing:.1em;
+    background:repeating-linear-gradient(45deg,transparent 0 8px,rgba(185,174,148,.12) 8px 16px);
+  }
+  .arrow{
+    align-self:center;font-size:26px;color:var(--shu);font-weight:700;padding:0 2px;
+  }
+  @media(max-width:640px){ .arrow{transform:rotate(90deg);margin:0 auto;} }
+
+  /* ---------- sections ---------- */
+  section{padding:72px 0;}
+  .sec-head{text-align:center;margin-bottom:44px;}
+  .sec-label{
+    font-size:12px;letter-spacing:.3em;color:var(--shu);font-weight:700;
+  }
+  .sec-head h2{font-size:clamp(24px,3.6vw,34px);margin-top:8px;}
+  .sec-head p{color:var(--ink-soft);margin-top:10px;}
+
+  /* features */
+  .feature{
+    display:flex;gap:28px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:32px;margin-bottom:22px;
+    box-shadow:0 4px 14px rgba(34,48,58,.05);
+  }
+  .feature .num{
+    font-size:40px;font-weight:700;color:var(--shu);line-height:1;flex:0 0 auto;
+    border-right:1px solid var(--line);padding-right:24px;
+  }
+  .feature h3{font-size:21px;margin-bottom:10px;}
+  .feature p{color:var(--ink-soft);}
+  .feature .planned{
+    display:inline-block;margin-top:12px;font-size:12px;color:var(--teal);
+    border:1px solid var(--teal);border-radius:999px;padding:1px 10px;
+  }
+  @media(max-width:640px){ .feature{flex-direction:column;gap:14px;} .feature .num{border-right:none;padding-right:0;} }
+
+  .points{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:6px;
+  }
+  .point{
+    background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;text-align:center;
+  }
+  .point .big{font-size:22px;font-weight:700;}
+  .point .cap{font-size:13px;color:var(--ink-soft);margin-top:4px;}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;}
+  .step{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative;
+  }
+  .step .no{
+    position:absolute;top:-14px;left:18px;background:var(--teal);color:#fff;
+    font-size:12px;font-weight:700;letter-spacing:.1em;padding:3px 12px;border-radius:999px;
+  }
+  .step h3{font-size:18px;margin:6px 0 8px;}
+  .step p{color:var(--ink-soft);font-size:15px;}
+
+  /* audience */
+  .audience{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .aud-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;}
+  .aud{
+    background:var(--card);border-left:4px solid var(--shu);border-radius:6px;padding:22px 24px;
+  }
+  .aud h3{font-size:17px;margin-bottom:8px;}
+  .aud p{color:var(--ink-soft);font-size:15px;}
+
+  /* pricing */
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:820px;margin:0 auto;}
+  .plan{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:32px 28px;position:relative;
+  }
+  .plan.pro{border:2px solid var(--shu);box-shadow:0 10px 24px rgba(192,57,31,.12);}
+  .plan .ribbon{
+    position:absolute;top:-13px;right:20px;background:var(--shu);color:#fff;
+    font-size:12px;font-weight:700;padding:3px 14px;border-radius:999px;letter-spacing:.06em;
+  }
+  .plan h3{font-size:19px;}
+  .plan .price{font-size:38px;font-weight:700;margin:10px 0 2px;}
+  .plan .price span{font-size:15px;font-weight:400;color:var(--ink-soft);}
+  .plan ul{list-style:none;margin:18px 0 24px;}
+  .plan li{padding:7px 0 7px 26px;position:relative;border-bottom:1px dotted var(--line);font-size:15px;}
+  .plan li::before{content:"✓";position:absolute;left:2px;color:var(--teal);font-weight:700;}
+  .plan .btn{display:block;text-align:center;}
+  .price-note{text-align:center;color:var(--ink-soft);font-size:13px;margin-top:22px;}
+
+  /* faq */
+  .faq{max-width:760px;margin:0 auto;}
+  details{
+    background:var(--card);border:1px solid var(--line);border-radius:8px;
+    margin-bottom:12px;padding:0 22px;
+  }
+  summary{
+    cursor:pointer;font-weight:700;padding:18px 0;list-style:none;position:relative;padding-right:28px;
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary::after{content:"＋";position:absolute;right:2px;color:var(--shu);}
+  details[open ] summary::after{content:"－";}
+  details p{padding:0 0 18px;color:var(--ink-soft);font-size:15px;}
+
+  /* final cta */
+  .final{
+    background:var(--ink);color:#f3eee1;text-align:center;
+    padding:76px 0;
+  }
+  .final h2{font-size:clamp(24px,3.8vw,34px);margin-bottom:14px;}
+  .final p{color:#c9cfd4;margin-bottom:30px;}
+  .final .btn{box-shadow:0 2px 0 #5f1e0e;}
+
+  /* footer */
+  footer{padding:40px 0 48px;font-size:14px;color:var(--ink-soft);}
+  .foot-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+  footer .logo{font-size:20px;}
+  footer a{color:var(--ink-soft);}
+  .foot-note{margin-top:18px;font-size:12px;border-top:1px solid var(--line);padding-top:16px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#"><span class="t">Tra</span>Paper<small>トラペーパー</small></a>
+    <nav class="main">
+      <a href="#features">特徴</a>
+      <a href="#steps">使い方</a>
+      <a href="#pricing">料金</a>
+      <a href="#faq">よくある質問</a>
+      <a class="btn small" href="#register">事前登録する</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <div class="wrap">
+    <span class="badge">近日公開 ― 事前登録受付中</span>
+    <h1 class="serif">図も、表も、段組みも、そのまま。<br>言葉だけを、<span class="mark">日本語</span>に。</h1>
+    <p class="lead">
+      TraPaper（トラペーパー）は、学術論文のPDFを丸ごと翻訳し、元のレイアウトを保ったまま日本語PDFとして返すサービスです。
+      二段組も、図表の配置も、脚注の位置も崩さない。届くのは「論文の姿をした」日本語です。
+    </p>
+    <div class="cta-row">
+      <a class="btn" href="#register">公開時にメールで知らせる（事前登録）</a>
+      <a class="btn ghost" href="#pricing">料金プランを見る</a>
+    </div>
+    <p class="note" style="margin-top:14px;">※ 本ページは開発中のサービスの予告ページです。料金・仕様はすべて予定であり、変更になる場合があります。</p>
+
+    <div class="mock" aria-hidden="true">
+      <div class="sheet">
+        <span class="tag">BEFORE — ENGLISH</span>
+        <h4>Exploring Weight-Space Programming …</h4>
+        <div class="cols">
+          <div>
+            <div class="bar long"></div><div class="bar mid"></div><div class="bar long"></div>
+            <div class="bar short"></div><div class="bar long"></div><div class="bar mid"></div>
+          </div>
+          <div>
+            <div class="bar long"></div><div class="bar short"></div>
+            <div class="fig">FIGURE 1</div>
+            <div class="bar mid"></div><div class="bar long"></div>
+          </div>
+        </div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="sheet after">
+        <span class="tag">AFTER — 日本語</span>
+        <h4>重み空間プログラミングの探求 …</h4>
+        <div class="cols">
+          <div>
+            <div class="bar long accent"></div><div class="bar mid accent"></div><div class="bar long accent"></div>
+            <div class="bar short accent"></div><div class="bar long accent"></div><div class="bar mid accent"></div>
+          </div>
+          <div>
+            <div class="bar long accent"></div><div class="bar short accent"></div>
+            <div class="fig">図 1</div>
+            <div class="bar mid accent"></div><div class="bar long accent"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FEATURES ============ -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">FEATURES</div>
+      <h2 class="serif">TraPaper の特徴</h2>
+      <p>「訳す」だけでなく、「そのまま読める」ことを大切にしています。</p>
+    </div>
+
+    <div class="feature">
+      <div class="num serif">01</div>
+      <div>
+        <h3>レイアウトを保ったまま翻訳</h3>
+        <p>
+          論文のPDFは、本文だけ抜き出して読むものではありません。二段組の流れ、図表の置かれた場所、数式や脚注との対応関係ごと意味があります。
+          TraPaper は文書の構造を解析し、ページの姿を保ったまま本文だけを日本語に入れ替えたPDFをお返しします。原文と並べて照らし合わせる読み方も、そのままできます。
+        </p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="num serif">02</div>
+      <div>
+        <h3>最新のLLMによる、文脈を読む翻訳</h3>
+        <p>
+          翻訳エンジンには最新のLLM（大規模言語モデル）を採用します。段落ごとの文脈や前後のつながりを踏まえて訳すため、
+          専門用語の訳語がページごとにぶれにくく、長い論文でも一貫した読み味を目指します。エンジンの具体的な構成は、公開時にあらためてお知らせします。
+        </p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="num serif">03</div>
+      <div>
+        <h3>上位プラン級の機能を、月980円で</h3>
+        <p>
+          大きなページ上限やユーザー辞書（訳語の指定）といった機能は、一般に高価格帯のプランに置かれがちです。
+          TraPaper では、そうした「論文を読むための実用品」を最初から月額プランに含める設計で開発しています。
+        </p>
+        <span class="planned">大きなページ上限・ユーザー辞書は搭載予定の機能です</span>
+      </div>
+    </div>
+
+    <div class="points">
+      <div class="point"><div class="big">月額 ¥980</div><div class="cap">有料プランの価格（予定）</div></div>
+      <div class="point"><div class="big">無料枠あり</div><div class="cap">登録制・月に数本まで（予定）</div></div>
+      <div class="point"><div class="big">英語 → 日本語</div><div class="cap">学術論文を中心に対応予定</div></div>
+      <div class="point"><div class="big">数分で返却</div><div class="cap">非同期処理で、完了したらお知らせ（予定）</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEPS ============ -->
+<section id="steps" style="padding-top:0;">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">HOW TO USE</div>
+      <h2 class="serif">使い方は、3ステップ</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="no">STEP 1</span>
+        <h3>PDFをアップロード</h3>
+        <p>読みたい論文のPDFをブラウザから送るだけ。専用ソフトのインストールは不要です。</p>
+      </div>
+      <div class="step">
+        <span class="no">STEP 2</span>
+        <h3>AIがレイアウトごと翻訳</h3>
+        <p>文書構造を解析しながら翻訳します。処理は非同期なので、待っている間に別の作業を進められます。</p>
+      </div>
+      <div class="step">
+        <span class="no">STEP 3</span>
+        <h3>日本語PDFをダウンロード</h3>
+        <p>レイアウトを保った日本語PDFが届きます。原文と見比べながら、そのまま読み進められます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AUDIENCE ============ -->
+<section class="audience">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">FOR READERS</div>
+      <h2 class="serif">こんな読み方のために</h2>
+    </div>
+    <div class="aud-grid">
+      <div class="aud">
+        <h3>先行研究を速く追いたい</h3>
+        <p>分野の基礎文献から最新のプレプリントまで。図表と本文の対応を保ったまま読めるので、流し読みでも要点を落としにくくなります。</p>
+      </div>
+      <div class="aud">
+        <h3>ゼミ・輪読の準備に</h3>
+        <p>担当回の論文を日本語で下読みしておけば、議論の時間を用語の確認ではなく内容そのものに使えます。</p>
+      </div>
+      <div class="aud">
+        <h3>英語の長文に時間を取られたくない</h3>
+        <p>読むべき論文は増える一方です。まず日本語で全体像をつかみ、必要な箇所だけ原文で精読する読み分けができます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">PRICING</div>
+      <h2 class="serif">料金プラン（予定）</h2>
+      <p>まずは無料枠で試して、必要になったら月額プランへ。</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>フリー</h3>
+        <div class="price">¥0 <span>/ 月</span></div>
+        <ul>
+          <li>アカウント登録で利用可能</li>
+          <li>月に数本まで翻訳</li>
+          <li>レイアウト保持の日本語PDF</li>
+        </ul>
+        <a class="btn ghost" href="#register">事前登録する</a>
+      </div>
+      <div class="plan pro">
+        <span class="ribbon">本命プラン</span>
+        <h3>プロ</h3>
+        <div class="price">¥980 <span>/ 月（税込予定）</span></div>
+        <ul>
+          <li>フリープランの全機能</li>
+          <li>大きなページ上限で長編論文にも対応</li>
+          <li>ユーザー辞書（訳語の指定）</li>
+          <li>優先処理</li>
+        </ul>
+        <a class="btn" href="#register">事前登録する</a>
+      </div>
+    </div>
+    <p class="price-note">※ 料金・プラン内容はすべて予定です。正式な内容は公開時に本ページおよび trapaper.com でお知らせします。</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" style="padding-top:0;">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">FAQ</div>
+      <h2 class="serif">よくある質問</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>いつから使えますか？</summary>
+        <p>現在開発中で、公開時期は未定です。事前登録いただいた方には、公開のご案内をメールでお送りします。</p>
+      </details>
+      <details>
+        <summary>事前登録はどうすればいいですか？</summary>
+        <p>下記のボタンから、ご連絡先のメールアドレスでお申し込みください。登録は無料で、公開案内以外の目的には使いません。</p>
+      </details>
+      <details>
+        <summary>どんなPDFが翻訳できますか？</summary>
+        <p>学術論文（英語→日本語）を中心に対応する予定です。スキャン画像だけのPDFなど、テキスト情報を含まないファイルは対象外となる場合があります。対応範囲の詳細は公開時にご案内します。</p>
+      </details>
+      <details>
+        <summary>無料枠について教えてください。</summary>
+        <p>アカウント登録をしていただくことで、月に数本まで無料で翻訳できる枠を用意する予定です。本数やページ数の上限は、公開時に正式にお知らせします。</p>
+      </details>
+      <details>
+        <summary>アップロードした論文のデータはどう扱われますか？</summary>
+        <p>データの取り扱い方針（保存期間・削除・学習利用の有無など）は、サービス公開時にプライバシーポリシーとして明示します。方針が定まる前の段階で、取り扱いについてのお約束を先行して掲載することはしません。</p>
+      </details>
+      <details>
+        <summary>料金は確定ですか？</summary>
+        <p>月額 ¥980 は現時点の予定価格です。正式な価格・プラン内容は公開時に確定し、本ページでお知らせします。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<div class="final" id="register">
+  <div class="wrap">
+    <h2 class="serif">論文の山を、読める山に。</h2>
+    <p>TraPaper は近日公開予定です。公開のご案内をメールでお届けします。</p>
+    <a class="btn" href="mailto:contact@trapaper.com?subject=TraPaper%E4%BA%8B%E5%89%8D%E7%99%BB%E9%8C%B2%E5%B8%8C%E6%9C%9B&amp;body=%E3%83%A1%E3%83%BC%E3%83%AB%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%EF%BC%9A%0A%EF%BC%88%E5%85%AC%E9%96%8B%E6%A1%88%E5%86%85%E3%81%AE%E5%AE%9B%E5%85%88%E3%82%92%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%EF%BC%89">メールで事前登録する</a>
+    <p style="margin-top:16px;font-size:13px;">送信先：contact@trapaper.com（件名「TraPaper事前登録希望」）</p>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <a class="logo" href="#"><span class="t">Tra</span>Paper</a>
+        <p style="margin-top:8px;">論文PDFを、レイアウトのまま日本語に。</p>
+      </div>
+      <div>
+        <p>運営：Nagiport</p>
+        <p>お問い合わせ：<a href="mailto:contact@trapaper.com">contact@trapaper.com</a></p>
+        <p>ドメイン：trapaper.com（公開準備中）</p>
+      </div>
+    </div>
+    <p class="foot-note">
+      ※ 本ページは開発中サービス「TraPaper」の予告ページです。掲載の料金・機能・仕様はすべて予定であり、予告なく変更される場合があります。<br>
+      © 2026 Nagiport. All rights reserved.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
