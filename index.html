@@ -547,7 +547,7 @@
           <li>全ページを翻訳（1ファイル100ページまで）</li>
           <li>月2,000ページまで利用可能</li>
         </ul>
-        <a class="btn" href="https://app.trapaper.com/auth/sign-up">30日間無料で試す</a>
+        <a class="btn" data-auth="procta" href="https://app.trapaper.com/auth/sign-up">30日間無料で試す</a>
       </div>
     </div>
     <p class="price-note">プロプランは初月30日間無料です（開始時にカード登録が必要）。解約はアプリ内からいつでも可能で、解約後も期間終了までは使えます。</p>
@@ -775,6 +775,10 @@ fetch('https://app.trapaper.com/api/auth/get-session', { credentials: 'include' 
     });
     document.querySelectorAll('[data-auth="trial"]').forEach(function (a) {
       a.textContent = '翻訳画面を開く';
+    });
+    document.querySelectorAll('[data-auth="procta"]').forEach(function (a) {
+      a.textContent = '翻訳画面を開く';
+      a.href = 'https://app.trapaper.com/translate';
     });
   })
   .catch(function () {});
