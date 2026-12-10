@@ -38,12 +38,13 @@
     border-bottom:1px solid var(--line);
     backdrop-filter:blur(4px);
   }
-  .header-in{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .header-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px;}
   .logo{font-size:24px;font-weight:700;letter-spacing:.02em;text-decoration:none;color:var(--ink);}
   .logo .t{color:var(--shu);}
   .logo small{font-size:11px;color:var(--ink-soft);margin-left:8px;letter-spacing:.14em;}
+  nav.main{display:flex;align-items:center;gap:22px;flex-wrap:nowrap;}
   nav.main a{
-    color:var(--ink);text-decoration:none;font-size:14px;margin-left:22px;
+    color:var(--ink);text-decoration:none;font-size:14px;white-space:nowrap;
   }
   nav.main a:hover{color:var(--shu);}
   .btn{
@@ -54,6 +55,7 @@
   .btn:active{transform:translateY(2px);box-shadow:none;}
   .btn.ghost{background:transparent;color:var(--shu);border:1.5px solid var(--shu);box-shadow:none;}
   .btn.small{padding:7px 16px;font-size:14px;}
+  @media(max-width:900px){ nav.main a[href^="#"]{display:none;} }
   @media(max-width:640px){ nav.main a:not(.btn){display:none;} }
 
   /* ---------- hero ---------- */
