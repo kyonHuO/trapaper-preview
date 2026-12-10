@@ -172,7 +172,7 @@
   .aud p{color:var(--ink-soft);font-size:15px;}
 
   /* pricing */
-  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:820px;margin:0 auto;}
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:1120px;margin:0 auto;}
   .plan{
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
     padding:32px 28px;position:relative;
@@ -544,8 +544,22 @@
         </ul>
         <a class="btn" data-auth="procta" href="https://app.trapaper.com/auth/sign-up">30日間無料で試す</a>
       </div>
+      <div class="plan" data-plan="Premium" tabindex="0" role="button" aria-pressed="false">
+        <span class="selected-tag">選択中</span>
+        <h3>Premium</h3>
+        <div class="price">¥<span class="num" data-count="2980">2,980</span> <span>/ 月（税込）</span></div>
+        <p class="plan-sub">年額：¥28,800（月あたり¥2,400・年間¥6,960お得）</p>
+        <ul>
+          <li>初月30日間無料（カード登録あり・2ヶ月目から月額料金）</li>
+          <li>Proプランの全機能</li>
+          <li>全ページを翻訳（1ファイル300ページまで）</li>
+          <li>月10,000ページまで利用可能</li>
+          <li>優先処理（混雑時も先に処理）</li>
+        </ul>
+        <a class="btn" data-auth="premiumcta" href="https://app.trapaper.com/auth/sign-up">30日間無料で試す</a>
+      </div>
     </div>
-    <p class="price-note">プロプランは初月30日間無料です（開始時にカード登録が必要）。解約はアプリ内からいつでも可能で、解約後も期間終了までは使えます。</p>
+    <p class="price-note">プロプラン・プレミアムプランは初月30日間無料です（開始時にカード登録が必要）。解約はアプリ内からいつでも可能で、解約後も期間終了までは使えます。</p>
   </div>
 </section>
 
@@ -567,7 +581,7 @@
       </details>
       <details>
         <summary>どんなPDFが翻訳できますか？</summary>
-        <p>学術論文（英語→日本語）を中心に対応しています。プロプランは1ファイルあたり100ページ・50MBまで、無料プランは1ページのPDFのみが対象です。スキャン画像だけのPDF（テキスト情報を含まないファイル）と、暗号化されたPDFは対象外です。</p>
+        <p>学術論文（英語→日本語）を中心に対応しています。プロプランは1ファイルあたり100ページ・50MBまで、プレミアムプランは300ページ・100MBまで、無料プランは1ページのPDFのみが対象です。スキャン画像だけのPDF（テキスト情報を含まないファイル）と、暗号化されたPDFは対象外です。</p>
       </details>
       <details>
         <summary>無料枠について教えてください。</summary>
@@ -755,6 +769,10 @@ fetch('https://app.trapaper.com/api/auth/get-session', { credentials: 'include' 
       a.textContent = '翻訳画面を開く';
     });
     document.querySelectorAll('[data-auth="procta"]').forEach(function (a) {
+      a.textContent = '翻訳画面を開く';
+      a.href = 'https://app.trapaper.com/translate';
+    });
+    document.querySelectorAll('[data-auth="premiumcta"]').forEach(function (a) {
       a.textContent = '翻訳画面を開く';
       a.href = 'https://app.trapaper.com/translate';
     });
