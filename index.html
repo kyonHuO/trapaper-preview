@@ -766,7 +766,7 @@ fetch('https://app.trapaper.com/api/auth/get-session', { credentials: 'include' 
   .then(function (d) {
     if (!d || !d.user) return;
     document.querySelectorAll('[data-auth="login"]').forEach(function (a) {
-      a.textContent = 'アカウント';
+      a.textContent = '管理画面を開く';
       a.href = 'https://app.trapaper.com/account';
     });
     document.querySelectorAll('[data-auth="signup"]').forEach(function (a) {
