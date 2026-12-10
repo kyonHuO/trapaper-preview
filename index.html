@@ -3,8 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TraPaper（トラペーパー）｜論文PDFを、レイアウトのまま日本語に</title>
-<meta name="description" content="TraPaperは、学術論文のPDFを丸ごと翻訳し、図表や段組みのレイアウトを保ったまま日本語PDFで返すサービスです。プロプラン月額980円（初月30日間無料）、無料枠あり。">
+<title>TraPaper（トラペーパー）｜論文PDFをLLMが翻訳、レイアウトそのまま日本語に</title>
+<meta name="description" content="TraPaperは、学術論文のPDFを最新のLLM（大規模言語モデル）が文脈を読んで丸ごと翻訳し、図表や段組みのレイアウトを保ったまま日本語PDFで返す論文翻訳サービスです。ログイン不要の無料枠あり。プロプラン月額980円（初月30日間無料）。">
+<link rel="canonical" href="https://trapaper.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TraPaper">
+<meta property="og:title" content="TraPaper（トラペーパー）｜論文PDFをLLMが翻訳、レイアウトそのまま日本語に">
+<meta property="og:description" content="学術論文のPDFを最新のLLMが文脈を読んで翻訳し、図表や段組みのレイアウトを保ったまま日本語PDFで返します。ログイン不要で試せる無料枠あり。">
+<meta property="og:url" content="https://trapaper.com/">
+<meta property="og:image" content="https://trapaper.com/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@trapaper_jp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TraPaper",
+  "url": "https://trapaper.com/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "description": "学術論文のPDFを最新のLLM（大規模言語モデル）が文脈を読んで翻訳し、レイアウトを保ったまま日本語PDFで返す論文翻訳サービス。",
+  "offers": [
+    { "@type": "Offer", "name": "フリー", "price": "0", "priceCurrency": "JPY" },
+    { "@type": "Offer", "name": "プロ", "price": "980", "priceCurrency": "JPY" },
+    { "@type": "Offer", "name": "プレミアム", "price": "2980", "priceCurrency": "JPY" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "翻訳にはどんな技術を使っていますか？", "acceptedAnswer": { "@type": "Answer", "text": "最新のLLM（大規模言語モデル）が段落ごとの文脈や前後のつながりを踏まえて翻訳します。従来の機械翻訳と違い、専門用語の訳語がページごとにぶれにくく、長文でも一貫した訳文を目指します。" } },
+    { "@type": "Question", "name": "どんなPDFが翻訳できますか？", "acceptedAnswer": { "@type": "Answer", "text": "学術論文（英語→日本語）を中心に対応しています。プロプランは1ファイルあたり100ページ・50MBまで、プレミアムプランは300ページ・100MBまで、無料プランは1ページのPDFのみが対象です。" } },
+    { "@type": "Question", "name": "無料枠について教えてください。", "acceptedAnswer": { "@type": "Answer", "text": "有料プランと同じLLMエンジンによる翻訳を無料でお試しいただけます。ゲスト利用（登録不要）では1ページのPDFを1日3回まで、登録（無料）では月10回まで翻訳できます。クレジットカード登録は不要です。" } },
+    { "@type": "Question", "name": "料金はいくらですか？", "acceptedAnswer": { "@type": "Answer", "text": "プロプランは月額980円（税込）です。初月30日間は無料で、その後は自動で月額プランに移行します。プレミアムプランは月額2,980円（税込）です。" } }
+  ]
+}
+</script>
 <style>
   :root{
     --paper:#f6f1e6;
@@ -342,7 +379,7 @@
     <h1 class="serif">図も、表も、段組みも、そのまま。<br>言葉だけを、<span class="mark">日本語</span>に。</h1>
     <p class="lead">
       TraPaper（トラペーパー）は、学術論文のPDFを丸ごと翻訳し、元のレイアウトを保ったまま日本語PDFとして返すサービスです。
-      二段組も、図表の配置も、脚注の位置も崩さない。届くのは「論文の姿をした」日本語です。
+      翻訳は最新のLLM（大規模言語モデル）が文脈を読んで行います。二段組も、図表の配置も、脚注の位置も崩さない。届くのは「論文の姿をした」日本語です。
     </p>
     <div class="cta-row">
       <a class="btn" data-auth="trial" href="https://app.trapaper.com/translate">ログイン不要で試す</a>
@@ -473,7 +510,7 @@
       </div>
       <div class="step">
         <span class="no">STEP 2</span>
-        <h3>AIがレイアウトごと翻訳</h3>
+        <h3>LLMがレイアウトごと翻訳</h3>
         <p>文書構造を解析しながら翻訳します。処理は非同期なので、待っている間に別の作業を進められます。</p>
       </div>
       <div class="step">
@@ -524,7 +561,7 @@
         <div class="price">¥<span class="num" data-count="0">0</span> <span>/ 月</span></div>
         <ul>
           <li>アカウント登録で利用可能</li>
-          <li>有料プランと同じAIエンジンで翻訳</li>
+          <li>有料プランと同じLLMエンジンで翻訳</li>
           <li>1ページのPDFを翻訳（月10回まで）</li>
           <li>レイアウト保持の日本語PDF</li>
         </ul>
@@ -584,8 +621,16 @@
         <p>学術論文（英語→日本語）を中心に対応しています。プロプランは1ファイルあたり100ページ・50MBまで、プレミアムプランは300ページ・100MBまで、無料プランは1ページのPDFのみが対象です。スキャン画像だけのPDF（テキスト情報を含まないファイル）と、暗号化されたPDFは対象外です。</p>
       </details>
       <details>
+        <summary>翻訳にはどんな技術を使っていますか？</summary>
+        <p>最新のLLM（大規模言語モデル）が、段落ごとの文脈や前後のつながりを踏まえて翻訳します。文単位で置き換える従来の機械翻訳と違い、専門用語の訳語がページごとにぶれにくく、長い論文でも一貫した訳文を目指します。無料プランも有料プランと同じLLMエンジンです。</p>
+      </details>
+      <details>
+        <summary>Readableとの違いは何ですか？</summary>
+        <p>料金は同じ月額980円です。TraPaperは、ログイン不要で1ページの翻訳をそのまま試せること（Readableの無料トライアルは会員登録と支払い方法の登録が必要です）、登録無料プランでも同じLLMエンジンで月10回まで使えること、より大きな上限のプレミアムプラン（月10,000ページ）があることが違いです。</p>
+      </details>
+      <details>
         <summary>無料枠について教えてください。</summary>
-        <p>有料プランと同じAIエンジンによる翻訳を無料でお試しいただけます。ゲスト利用（登録不要）では1ページのPDFを1日3回まで、登録（無料）では月10回まで翻訳できます。クレジットカード登録は不要です。複数ページのPDFは受け付けません。</p>
+        <p>有料プランと同じLLMエンジンによる翻訳を無料でお試しいただけます。ゲスト利用（登録不要）では1ページのPDFを1日3回まで、登録（無料）では月10回まで翻訳できます。クレジットカード登録は不要です。複数ページのPDFは受け付けません。</p>
       </details>
       <details>
         <summary>アップロードした論文のデータはどう扱われますか？</summary>
