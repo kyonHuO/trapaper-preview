@@ -517,10 +517,6 @@
       <h2 class="serif">料金プラン</h2>
       <p>まずは無料枠で試して、必要になったら月額プランへ。</p>
     </div>
-    <div class="plan-toggle" role="tablist" aria-label="支払い間隔">
-      <button type="button" class="ptab on" id="ptabYear" role="tab" aria-selected="true">年払い <span class="ptab-off">最大約18%OFF</span></button>
-      <button type="button" class="ptab" id="ptabMonth" role="tab" aria-selected="false">月払い</button>
-    </div>
     <div class="plans">
       <div class="plan" data-plan="フリー" tabindex="0" role="button" aria-pressed="false">
         <span class="selected-tag">選択中</span>
@@ -534,13 +530,12 @@
         </ul>
         <a class="btn ghost" data-auth="trial" href="https://app.trapaper.com/translate">ログイン不要で試す</a>
       </div>
-      <div class="plan pro selected" data-plan="プロ" tabindex="0" role="button" aria-pressed="true">
+      <div class="plan pro selected" data-plan="Pro" tabindex="0" role="button" aria-pressed="true">
         <span class="selected-tag">選択中</span>
         <span class="ribbon">本命プラン</span>
-        <h3>プロ</h3>
-        <div class="price">¥<span class="num" id="proPrice" data-count="800">800</span> <span>/ 月（税込）</span></div>
-        <p class="plan-sub" id="proSub">年額¥9,600（税込）・年間¥2,160お得・初月30日間無料</p>
-        <p class="plan-sub2" id="proMonthlyRef">月払いの通常月額は¥980/月（税込）です</p>
+        <h3>Pro</h3>
+        <div class="price">¥<span class="num" data-count="980">980</span> <span>/ 月（税込）</span></div>
+        <p class="plan-sub">年額：¥9,600（月あたり¥800・年間¥2,160お得）</p>
         <ul>
           <li>初月30日間無料（カード登録あり・2ヶ月目から月額料金）</li>
           <li>フリープランの全機能</li>
@@ -737,23 +732,6 @@
     });
     toast(plan.getAttribute("data-plan") + "プランを選択しました");
   }
-  /* ---- billing interval toggle (yearly / monthly) ---- */
-  var ptabYear = document.getElementById("ptabYear"), ptabMonth = document.getElementById("ptabMonth");
-  var proPrice = document.getElementById("proPrice"), proSub = document.getElementById("proSub");
-  var proMonthlyRef = document.getElementById("proMonthlyRef");
-  function setInterval(yearly){
-    ptabYear.classList.toggle("on", yearly); ptabMonth.classList.toggle("on", !yearly);
-    ptabYear.setAttribute("aria-selected", yearly ? "true" : "false");
-    ptabMonth.setAttribute("aria-selected", yearly ? "false" : "true");
-    if(proPrice){ proPrice.textContent = yearly ? "800" : "980"; proPrice.setAttribute("data-count", yearly ? "800" : "980"); }
-    if(proSub){ proSub.textContent = yearly ? "年額¥9,600（税込）・年間¥2,160お得・初月30日間無料" : "月額¥980（税込）・初月30日間無料"; }
-    if(proMonthlyRef){ proMonthlyRef.style.display = yearly ? "" : "none"; }
-  }
-  if(ptabYear && ptabMonth){
-    ptabYear.addEventListener("click", function(){ setInterval(true); });
-    ptabMonth.addEventListener("click", function(){ setInterval(false); });
-  }
-
   plans.forEach(function(p){
     p.addEventListener("click", function(e){ if(!e.target.closest("a")) selectPlan(p); });
     p.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); selectPlan(p); } });
