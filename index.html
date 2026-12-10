@@ -196,6 +196,7 @@
   .ptab.on{background:#e9b949;border-color:#e9b949;}
   .ptab-off{background:#fffdf7;color:var(--shu);font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;}
   .plan .plan-sub{font-size:12.5px;color:var(--shu);font-weight:700;margin-top:2px;}
+  .plan-sub2{font-size:12px;color:var(--ink-soft);margin-top:2px;}
 
   /* faq */
   .faq{max-width:760px;margin:0 auto;}
@@ -539,6 +540,7 @@
         <h3>プロ</h3>
         <div class="price">¥<span class="num" id="proPrice" data-count="800">800</span> <span>/ 月（税込）</span></div>
         <p class="plan-sub" id="proSub">年額¥9,600（税込）・年間¥2,160お得・初月30日間無料</p>
+        <p class="plan-sub2" id="proMonthlyRef">月払いの通常月額は¥980/月（税込）です</p>
         <ul>
           <li>初月30日間無料（カード登録あり・2ヶ月目から月額料金）</li>
           <li>フリープランの全機能</li>
@@ -738,12 +740,14 @@
   /* ---- billing interval toggle (yearly / monthly) ---- */
   var ptabYear = document.getElementById("ptabYear"), ptabMonth = document.getElementById("ptabMonth");
   var proPrice = document.getElementById("proPrice"), proSub = document.getElementById("proSub");
+  var proMonthlyRef = document.getElementById("proMonthlyRef");
   function setInterval(yearly){
     ptabYear.classList.toggle("on", yearly); ptabMonth.classList.toggle("on", !yearly);
     ptabYear.setAttribute("aria-selected", yearly ? "true" : "false");
     ptabMonth.setAttribute("aria-selected", yearly ? "false" : "true");
     if(proPrice){ proPrice.textContent = yearly ? "800" : "980"; proPrice.setAttribute("data-count", yearly ? "800" : "980"); }
     if(proSub){ proSub.textContent = yearly ? "年額¥9,600（税込）・年間¥2,160お得・初月30日間無料" : "月額¥980（税込）・初月30日間無料"; }
+    if(proMonthlyRef){ proMonthlyRef.style.display = yearly ? "" : "none"; }
   }
   if(ptabYear && ptabMonth){
     ptabYear.addEventListener("click", function(){ setInterval(true); });
