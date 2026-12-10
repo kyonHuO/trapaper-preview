@@ -326,8 +326,8 @@
       <a href="#steps">使い方</a>
       <a href="#pricing">料金</a>
       <a href="#faq">よくある質問</a>
-      <a href="https://app.trapaper.com/auth/sign-in">ログイン</a>
-      <a class="btn small" href="https://app.trapaper.com/auth/sign-up">無料で始める</a>
+      <a data-auth="login" href="https://app.trapaper.com/auth/sign-in">ログイン</a>
+      <a class="btn small" data-auth="signup" href="https://app.trapaper.com/auth/sign-up">無料で始める</a>
     </nav>
   </div>
 </header>
@@ -342,7 +342,7 @@
       二段組も、図表の配置も、脚注の位置も崩さない。届くのは「論文の姿をした」日本語です。
     </p>
     <div class="cta-row">
-      <a class="btn" href="https://app.trapaper.com/translate">ログイン不要で試す</a>
+      <a class="btn" data-auth="trial" href="https://app.trapaper.com/translate">ログイン不要で試す</a>
       <a class="btn ghost" href="#pricing">料金プランを見る</a>
     </div>
     <p class="note" style="margin-top:14px;">無料枠はログイン不要で使えます（ゲストは1ページのPDFを1日3回まで）。登録（無料）すると履歴の保存と月10回までの翻訳が使えます。</p>
@@ -529,7 +529,7 @@
           <li>1ページのPDFを翻訳（月10回まで）</li>
           <li>レイアウト保持の日本語PDF</li>
         </ul>
-        <a class="btn ghost" href="https://app.trapaper.com/translate">ログイン不要で試す</a>
+        <a class="btn ghost" data-auth="trial" href="https://app.trapaper.com/translate">ログイン不要で試す</a>
       </div>
       <div class="plan pro selected" data-plan="プロ" tabindex="0" role="button" aria-pressed="true">
         <span class="selected-tag">選択中</span>
@@ -564,7 +564,7 @@
       </details>
       <details>
         <summary>どうやって始めますか？</summary>
-        <p>まずは<a href="https://app.trapaper.com/translate">翻訳画面</a>から、ログイン不要のゲスト利用でそのまま試せます。履歴を残したい場合は<a href="https://app.trapaper.com/auth/sign-up">アカウント登録ページ</a>から、メールアドレスまたはGoogle / GitHubアカウントで登録してください。すでにアカウントをお持ちの方は<a href="https://app.trapaper.com/auth/sign-in">ログイン</a>からどうぞ。</p>
+        <p>まずは<a href="https://app.trapaper.com/translate">翻訳画面</a>から、ログイン不要のゲスト利用でそのまま試せます。履歴を残したい場合は<a href="https://app.trapaper.com/auth/sign-up">アカウント登録ページ</a>から、メールアドレスまたはGoogle / GitHubアカウントで登録してください。すでにアカウントをお持ちの方は<a data-auth="login" href="https://app.trapaper.com/auth/sign-in">ログイン</a>からどうぞ。</p>
       </details>
       <details>
         <summary>どんなPDFが翻訳できますか？</summary>
@@ -595,8 +595,8 @@
   <div class="wrap">
     <h2 class="serif">論文の山を、読める山に。</h2>
     <p>TraPaper は公開中です。まずは無料枠で、論文の1ページからお試しください。</p>
-    <a class="btn" href="https://app.trapaper.com/translate">ログイン不要で試す</a>
-    <p style="margin-top:16px;font-size:13px;">すでにアカウントをお持ちの方は<a href="https://app.trapaper.com/auth/sign-in" style="color:#f3eee1;">ログイン</a></p>
+    <a class="btn" data-auth="trial" href="https://app.trapaper.com/translate">ログイン不要で試す</a>
+    <p style="margin-top:16px;font-size:13px;">すでにアカウントをお持ちの方は<a data-auth="login" href="https://app.trapaper.com/auth/sign-in" style="color:#f3eee1;">ログイン</a></p>
   </div>
 </div>
 
@@ -753,6 +753,25 @@
     p.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); selectPlan(p); } });
   });
 })();
+</script>
+<script>
+fetch('https://app.trapaper.com/api/auth/get-session', { credentials: 'include' })
+  .then(function (r) { return r.ok ? r.json() : null; })
+  .then(function (d) {
+    if (!d || !d.user) return;
+    document.querySelectorAll('[data-auth="login"]').forEach(function (a) {
+      a.textContent = 'アカウント';
+      a.href = 'https://app.trapaper.com/account';
+    });
+    document.querySelectorAll('[data-auth="signup"]').forEach(function (a) {
+      a.textContent = '翻訳画面を開く';
+      a.href = 'https://app.trapaper.com/translate';
+    });
+    document.querySelectorAll('[data-auth="trial"]').forEach(function (a) {
+      a.textContent = '翻訳画面を開く';
+    });
+  })
+  .catch(function () {});
 </script>
 </body>
 </html>
