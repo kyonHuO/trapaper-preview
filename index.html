@@ -189,6 +189,11 @@
   .plan li::before{content:"✓";position:absolute;left:2px;color:var(--teal);font-weight:700;}
   .plan .btn{display:block;text-align:center;}
   .price-note{text-align:center;color:var(--ink-soft);font-size:13px;margin-top:22px;}
+  .plan-toggle{display:flex;justify-content:center;gap:10px;margin-bottom:26px;}
+  .ptab{display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:var(--card);color:var(--ink);border:1.5px solid #c9a227;border-radius:999px;padding:9px 22px;font-size:15px;font-weight:700;font-family:inherit;}
+  .ptab.on{background:#e9b949;border-color:#e9b949;}
+  .ptab-off{background:#fffdf7;color:var(--shu);font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;}
+  .plan .plan-sub{font-size:12.5px;color:var(--shu);font-weight:700;margin-top:2px;}
 
   /* faq */
   .faq{max-width:760px;margin:0 auto;}
@@ -509,6 +514,10 @@
       <h2 class="serif">料金プラン</h2>
       <p>まずは無料枠で試して、必要になったら月額プランへ。</p>
     </div>
+    <div class="plan-toggle" role="tablist" aria-label="支払い間隔">
+      <button type="button" class="ptab on" id="ptabYear" role="tab" aria-selected="true">年払い <span class="ptab-off">最大約18%OFF</span></button>
+      <button type="button" class="ptab" id="ptabMonth" role="tab" aria-selected="false">月払い</button>
+    </div>
     <div class="plans">
       <div class="plan" data-plan="フリー" tabindex="0" role="button" aria-pressed="false">
         <span class="selected-tag">選択中</span>
@@ -526,7 +535,8 @@
         <span class="selected-tag">選択中</span>
         <span class="ribbon">本命プラン</span>
         <h3>プロ</h3>
-        <div class="price">¥<span class="num" data-count="980">980</span> <span>/ 月（税込）</span></div>
+        <div class="price">¥<span class="num" id="proPrice" data-count="800">800</span> <span>/ 月（税込）</span></div>
+        <p class="plan-sub" id="proSub">年額¥9,600（税込）・年間¥2,160お得・初月30日間無料</p>
         <ul>
           <li>初月30日間無料（カード登録あり・2ヶ月目から月額料金）</li>
           <li>フリープランの全機能</li>
@@ -723,6 +733,21 @@
     });
     toast(plan.getAttribute("data-plan") + "プランを選択しました");
   }
+  /* ---- billing interval toggle (yearly / monthly) ---- */
+  var ptabYear = document.getElementById("ptabYear"), ptabMonth = document.getElementById("ptabMonth");
+  var proPrice = document.getElementById("proPrice"), proSub = document.getElementById("proSub");
+  function setInterval(yearly){
+    ptabYear.classList.toggle("on", yearly); ptabMonth.classList.toggle("on", !yearly);
+    ptabYear.setAttribute("aria-selected", yearly ? "true" : "false");
+    ptabMonth.setAttribute("aria-selected", yearly ? "false" : "true");
+    if(proPrice){ proPrice.textContent = yearly ? "800" : "980"; proPrice.setAttribute("data-count", yearly ? "800" : "980"); }
+    if(proSub){ proSub.textContent = yearly ? "年額¥9,600（税込）・年間¥2,160お得・初月30日間無料" : "月額¥980（税込）・初月30日間無料"; }
+  }
+  if(ptabYear && ptabMonth){
+    ptabYear.addEventListener("click", function(){ setInterval(true); });
+    ptabMonth.addEventListener("click", function(){ setInterval(false); });
+  }
+
   plans.forEach(function(p){
     p.addEventListener("click", function(e){ if(!e.target.closest("a")) selectPlan(p); });
     p.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); selectPlan(p); } });
